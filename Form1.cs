@@ -29,6 +29,9 @@ namespace SimpleCalculator
             btn7.Click += Digit_Click;
             btn8.Click += Digit_Click;
             btn9.Click += Digit_Click;
+            btnCE.Click += BtnCE_Click;
+            btnDel.Click += BtnDel_Click;
+            btnPM.Click += BtnPM_Click;
 
             // Only wire plus operator for now
             btnPlus.Click += Operator_Click;
@@ -118,24 +121,50 @@ namespace SimpleCalculator
             txtExpression.Text = (expression + currentNumber).TrimEnd();
         }
 
+        // 1. CE 버튼: 마지막으로 입력 중인 숫자(피연산자)를 통째로 삭제
+        private void BtnCE_Click(object sender, EventArgs e)
+        {
+            // 현재 입력 중인 숫자를 초기화
+            currentNumber = string.Empty;
+
+            // 화면 갱신: 현재 입력 칸은 비우고, 전체 식은 이전 연산자까지만 표시
+            textBox1.Text = "0";
+            txtExpression.Text = expression.TrimEnd();
+        }
+
+        // 2. Del 버튼: 마지막에 입력한 글자 하나만 삭제
         private void BtnDel_Click(object sender, EventArgs e)
         {
-            // Delete last char of current number if any
+            // 현재 입력 중인 숫자가 있다면 마지막 한 글자 삭제
             if (!string.IsNullOrEmpty(currentNumber))
             {
                 currentNumber = currentNumber.Substring(0, currentNumber.Length - 1);
-                textBox1.Text = currentNumber;
+
+                // 삭제 후 빈 문자열이 되면 0으로 표시
+                textBox1.Text = string.IsNullOrEmpty(currentNumber) ? "0" : currentNumber;
                 txtExpression.Text = (expression + currentNumber).TrimEnd();
-                return;
+            }
+            // (선택 사항) 만약 숫자가 없고 연산자만 있는 상태에서 지우고 싶다면 
+            // 기존 코드의 expression 삭제 로직을 유지할 수 있습니다.
+        }
+
+        // 3. PM 버튼: 현재 입력 중인 숫자의 부호(+/-)를 반전
+        private void BtnPM_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(currentNumber) || currentNumber == "0") return;
+
+            // 숫자가 마이너스로 시작하면 제거, 아니면 앞에 붙임
+            if (currentNumber.StartsWith("-"))
+            {
+                currentNumber = currentNumber.Substring(1);
+            }
+            else
+            {
+                currentNumber = "-" + currentNumber;
             }
 
-            // If current number empty, remove trailing operator from expression
-            if (!string.IsNullOrEmpty(expression))
-            {
-                // remove last character (should be operator)
-                expression = expression.Substring(0, Math.Max(0, expression.Length - 1));
-                txtExpression.Text = expression.TrimEnd();
-            }
+            textBox1.Text = currentNumber;
+            txtExpression.Text = (expression + currentNumber).TrimEnd();
         }
 
         private void BtnEqual_Click(object sender, EventArgs e)
