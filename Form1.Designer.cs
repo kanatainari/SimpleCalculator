@@ -265,13 +265,13 @@
             // 
             // btnDivide
             // 
-            this.btnDivide.Font = new System.Drawing.Font("맑은 고딕", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.btnDivide.Font = new System.Drawing.Font("맑은 고딕", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.btnDivide.Location = new System.Drawing.Point(762, 362);
             this.btnDivide.Name = "btnDivide";
             this.btnDivide.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnDivide.Size = new System.Drawing.Size(177, 91);
             this.btnDivide.TabIndex = 24;
-            this.btnDivide.Text = "%";
+            this.btnDivide.Text = "÷";
             this.btnDivide.UseVisualStyleBackColor = true;
             // 
             // btnMinus
