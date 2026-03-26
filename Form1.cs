@@ -15,9 +15,13 @@ namespace SimpleCalculator
         private string expression = string.Empty; // stores the expression excluding the current number, e.g. "5+"
         private string currentNumber = string.Empty; // stores the number being entered or the last result
 
+
         public Form1()
         {
             InitializeComponent();
+            this.KeyPreview = true; // 키보드 입력을 폼이 먼저 받도록 설정
+            this.KeyDown += Form1_KeyDown;
+
             // Wire up digit buttons
             btn0.Click += Digit_Click;
             btn1.Click += Digit_Click;
@@ -32,6 +36,7 @@ namespace SimpleCalculator
             btnCE.Click += BtnCE_Click;
             btnDel.Click += BtnDel_Click;
             btnPM.Click += BtnPM_Click;
+            btnPar.Click += btnPar_Click;
 
             // Only wire plus operator for now
             btnPlus.Click += Operator_Click;
@@ -213,6 +218,62 @@ namespace SimpleCalculator
                 expression = string.Empty;
                 currentNumber = string.Empty;
             }
+        }
+
+        private int openParenthesesCount = 0; // 열린 괄호 개수 추적
+
+        private void btnPar_Click(object sender, EventArgs e)
+        {
+            // 1. 괄호를 열어야 하는 경우: 숫자가 없거나, 마지막이 연산자/열린 괄호일 때
+            if (string.IsNullOrEmpty(currentNumber) || "+-*/X÷%(".Contains(txtExpression.Text.LastOrDefault()))
+            {
+                currentNumber += "(";
+                openParenthesesCount++;
+            }
+            // 2. 괄호를 닫아야 하는 경우: 열린 괄호가 있고, 마지막이 숫자나 닫힌 괄호일 때
+            else if (openParenthesesCount > 0)
+            {
+                currentNumber += ")";
+                openParenthesesCount--;
+            }
+
+            textBox1.Text = currentNumber;
+            txtExpression.Text = (expression + currentNumber).TrimEnd();
+        }
+
+        // Form1_KeyDown 이벤트를 생성하여 연결하세요
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                // 숫자패드 및 상단 숫자키
+                case Keys.NumPad0: case Keys.D0: btn0.PerformClick(); break;
+                case Keys.NumPad1: case Keys.D1: btn1.PerformClick(); break;
+                case Keys.NumPad2: case Keys.D2: btn2.PerformClick(); break;
+                case Keys.NumPad3: case Keys.D3: btn3.PerformClick(); break;
+                case Keys.NumPad4: case Keys.D4: btn4.PerformClick(); break;
+                case Keys.NumPad5: case Keys.D5: btn5.PerformClick(); break;
+                case Keys.NumPad6: case Keys.D6: btn6.PerformClick(); break;
+                case Keys.NumPad7: case Keys.D7: btn7.PerformClick(); break;
+                case Keys.NumPad8: case Keys.D8: btn8.PerformClick(); break;
+                case Keys.NumPad9: case Keys.D9: btn9.PerformClick(); break;
+
+                // 연산자
+                case Keys.Add: btnPlus.PerformClick(); break;
+                case Keys.Subtract: btnMinus.PerformClick(); break;
+                case Keys.Multiply: btnMultiple.PerformClick(); break;
+                case Keys.Divide: btnDivide.PerformClick(); break;
+                case Keys.Decimal: button15.PerformClick(); break; // 소수점
+
+                // 기능키
+                case Keys.Enter: btnEqual.PerformClick(); break;
+                case Keys.Back: btnDel.PerformClick(); break;
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

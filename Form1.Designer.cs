@@ -51,6 +51,7 @@
             this.btnMultiple = new System.Windows.Forms.Button();
             this.btnDivide = new System.Windows.Forms.Button();
             this.btnMinus = new System.Windows.Forms.Button();
+            this.btnPar = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -241,7 +242,7 @@
             this.txtExpression.ForeColor = System.Drawing.Color.Gray;
             this.txtExpression.Location = new System.Drawing.Point(183, 199);
             this.txtExpression.Name = "txtExpression";
-            this.txtExpression.Size = new System.Drawing.Size(756, 50);
+            this.txtExpression.Size = new System.Drawing.Size(563, 50);
             this.txtExpression.TabIndex = 22;
             // 
             // textBox1
@@ -249,7 +250,7 @@
             this.textBox1.Font = new System.Drawing.Font("맑은 고딕", 26F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.textBox1.Location = new System.Drawing.Point(183, 262);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(756, 77);
+            this.textBox1.Size = new System.Drawing.Size(563, 77);
             this.textBox1.TabIndex = 23;
             // 
             // btnMultiple
@@ -284,11 +285,23 @@
             this.btnMinus.Text = "-";
             this.btnMinus.UseVisualStyleBackColor = true;
             // 
+            // btnPar
+            // 
+            this.btnPar.Font = new System.Drawing.Font("맑은 고딕", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.btnPar.Location = new System.Drawing.Point(762, 199);
+            this.btnPar.Name = "btnPar";
+            this.btnPar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.btnPar.Size = new System.Drawing.Size(177, 140);
+            this.btnPar.TabIndex = 27;
+            this.btnPar.Text = "()";
+            this.btnPar.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1100, 897);
+            this.Controls.Add(this.btnPar);
             this.Controls.Add(this.btnMinus);
             this.Controls.Add(this.btnMultiple);
             this.Controls.Add(this.btnDivide);
@@ -344,6 +357,7 @@
         private System.Windows.Forms.Button btnMultiple;
         private System.Windows.Forms.Button btnDivide;
         private System.Windows.Forms.Button btnMinus;
+        private System.Windows.Forms.Button btnPar;
     }
 }
 
